@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="settings_dosen" name="Dosen Settings">
+        <t t-call="custom_web.layout">
+            <link rel="stylesheet" href="/custom_web/static/src/css/settings.css"/>
+            <script src="/custom_web/static/src/js/settings_dosen.js?v=11" type="text/javascript"></script>
+
+            <div class="profile-container">
+                <div class="mhs-header-hud">
+                    <div class="hud-profile-meta">
+                        <a href="/dashboard/dosen" class="back-btn-header" style="margin-right: 8px;"><i class="bi bi-arrow-left"></i></a>
+                        <h2 data-translate-id="title_pengaturan">Pengaturan</h2>
+                    </div>
+                </div>
+
+                <!-- Header Section -->
+                <div class="profile-header">
+                    <div class="profile-picture-wrapper">
+                        <t t-if="dosen.foto_profil">
+                            <img t-att-src="'data:image/png;base64,' + dosen.foto_profil.decode('utf-8')" class="profile-picture" style="object-fit: cover; width: 80px; height: 80px; border-radius: 50%; border: 2px solid var(--accent-color);"/>
+                        </t>
+                        <t t-else="">
+                            <img src="/custom_web/static/src/img/avatar_default.png" class="profile-picture" style="object-fit: cover; width: 80px; height: 80px; border-radius: 50%; border: 2px solid var(--accent-color);"/>
+                        </t>
+                    </div>
+                    <div class="profile-details">
+                        <h2><t t-esc="dosen.name"/></h2>
+                        <p>NIP: <t t-esc="dosen.nip"/></p>
+                        
+                        <!-- Form to upload profile photo -->
+                        <form id="form_upload_foto_dosen" style="margin-top: 8px;">
+                            <label for="foto_profil_input" class="btn-change-photo" style="background: var(--accent-color); color: white; padding: 6px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font-weight: 600;">
+                                <i class="bi bi-camera-fill"></i> <span data-translate-id="dosen_btn_change_photo">Ubah Foto Profil</span>
+                            </label>
+                            <input type="file" id="foto_profil_input" accept="image/*" style="display: none;" onchange="document.getElementById('btn_submit_foto_dosen').click();"/>
+                            <button type="submit" id="btn_submit_foto_dosen" style="display: none;"></button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Stats/Info Container -->
+                <div class="stats-container">
+                    <div class="stat-box prodi-box">
+                        <h4><t t-esc="dosen.prodi or '-'"/></h4>
+                        <span data-translate-id="dosen_prodi">Program Studi</span>
+                    </div>
+                    <div class="stat-box kepakaran-box">
+                        <h4><t t-esc="dosen.spesialisasi or '-'"/></h4>
+                        <span data-translate-id="dosen_kepakaran">Kepakaran / Keilmuan</span>
+                    </div>
+                </div>
+
+                <!-- Settings List -->
+                <div class="settings-list">
+                    <a href="/dashboard/dosen/settings/1" class="settings-item">
+                        <div class="item-left">
+                            <div class="item-icon"><i class="bi bi-shield-lock-fill"></i></div>
+                            <span data-translate-id="set_security">Sandi &amp; Keamanan</span>
+                        </div>
+                        <div class="item-arrow"><i class="bi bi-chevron-right"></i></div>
+                    </a>
+                    <a href="/dashboard/dosen/settings/2" class="settings-item">
+                        <div class="item-left">
+                            <div class="item-icon"><i class="bi bi-palette-fill"></i></div>
+                            <span data-translate-id="set_theme">Tema</span>
+                        </div>
+                        <div class="item-arrow"><i class="bi bi-chevron-right"></i></div>
+                    </a>
+                    <a href="/dashboard/dosen/settings/3" class="settings-item">
+                        <div class="item-left">
+                            <div class="item-icon"><i class="bi bi-translate"></i></div>
+                            <span data-translate-id="set_lang">Bahasa</span>
+                        </div>
+                        <div class="item-arrow"><i class="bi bi-chevron-right"></i></div>
+                    </a>
+                    <a href="/logout" class="settings-item logout-item" style="color: #ef4444;">
+                        <div class="item-left">
+                            <div class="item-icon" style="background: rgba(239, 68, 68, 0.1); color: #ef4444;"><i class="bi bi-box-arrow-right"></i></div>
+                            <span data-translate-id="set_logout">Log out</span>
+                        </div>
+                        <div class="item-arrow" style="color: #ef4444;"><i class="bi bi-chevron-right"></i></div>
+                    </a>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

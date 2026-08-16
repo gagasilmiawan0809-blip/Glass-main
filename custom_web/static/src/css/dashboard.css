@@ -1,0 +1,621 @@
+/* Animations */
+@keyframes float {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+@keyframes float-avatar {
+    0% {
+        transform: translateY(0px) scale(1.35);
+    }
+
+    50% {
+        transform: translateY(-15px) scale(1.35);
+    }
+
+    100% {
+        transform: translateY(0px) scale(1.35);
+    }
+}
+
+@keyframes pulse-glow {
+    0% {
+        box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.4);
+    }
+
+    70% {
+        box-shadow: 0 0 0 20px rgba(79, 70, 229, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(79, 70, 229, 0);
+    }
+}
+
+@keyframes gradient-shift {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.dashboard-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    position: relative;
+    padding: 10px;
+    gap: 24px;
+}
+
+/* Glassmorphism Utilities */
+.glass-panel {
+    background: var(--card-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--card-border);
+    box-shadow: var(--card-shadow);
+    border-radius: 24px;
+}
+
+/* --- TOP HUD --- */
+.top-hud {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    z-index: 10;
+    width: 100%;
+}
+
+.hud-left {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+}
+
+.profile-pill {
+    display: flex;
+    align-items: center;
+    padding: 12px 20px 12px 14px;
+    border-radius: 24px;
+    gap: 16px;
+    text-decoration: none;
+    color: inherit;
+    position: relative;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    min-height: 72px;
+    background: var(--card-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--card-border);
+    box-shadow: var(--card-shadow);
+    width: max-content;
+    min-width: 320px;
+    /* Slightly wider to fit the gorgeous rank circle vector */
+}
+
+.profile-rank-badge {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    /* Premium gold gradient */
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(245, 158, 11, 0.3), inset 0 2px 4px rgba(255, 255, 255, 0.2);
+    border: 2px solid #ffffff;
+    margin-left: auto;
+    /* Push it to the far right side of the pill */
+    flex-shrink: 0;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.profile-rank-badge span {
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: -0.5px;
+}
+
+.profile-pill:hover .profile-rank-badge {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.profile-pill:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--card-shadow);
+    background: var(--accent-light);
+}
+
+.profile-pill .avatar-large {
+    width: 52px;
+    height: 52px;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    border-radius: 50%;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 20px;
+    box-shadow: 0 0 10px rgba(236, 72, 153, 0.4), 0 4px 12px rgba(99, 102, 241, 0.15);
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 3px solid #ffffff;
+}
+
+.profile-pill .avatar-large img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Avatar Inisial - fallback saat tidak ada foto profil */
+.profile-pill .avatar-large .avatar-initial {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    font-size: 22px;
+    font-weight: 900;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    user-select: none;
+    line-height: 1;
+}
+
+.profile-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.profile-info .profile-name {
+    font-weight: 800;
+    font-size: 16px;
+    color: var(--text-color);
+    line-height: 1.2;
+    letter-spacing: -0.4px;
+}
+
+.profile-info .profile-level {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.hud-actions-vertical {
+    display: flex;
+    flex-direction: row;
+    /* Side-by-side on desktop as requested! */
+    gap: 12px;
+    padding-left: 12px;
+}
+
+.hud-right-vertical {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-end;
+}
+
+/* Custom Uniform Pill Design */
+.rank-pill,
+.xp-pill,
+.coin-pill {
+    height: 48px;
+    border-radius: 24px;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    box-sizing: border-box;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.coin-pill,
+.xp-pill {
+    width: 160px;
+    /* Fixed width, won't grow/shrink based on text */
+    padding: 0 18px;
+    background: var(--card-bg) !important;
+    border: 1px solid var(--card-border) !important;
+    box-shadow: var(--card-shadow) !important;
+}
+
+.coin-pill {
+    font-weight: 800;
+    color: #f59e0b;
+    /* Golden Orange */
+}
+
+.coin-pill i {
+    font-size: 18px;
+    color: #f59e0b;
+}
+
+.xp-pill {
+    font-weight: 800;
+    color: #6366f1;
+    /* Purple */
+}
+
+.xp-pill i {
+    font-size: 16px;
+    color: #6366f1;
+}
+
+/* Rank Pill: matches the transparent light-blue style in screenshot */
+.rank-pill {
+    padding: 0 20px;
+    font-weight: 700;
+    color: var(--accent-color) !important;
+    background: var(--accent-light) !important;
+    border: 1px solid var(--card-border) !important;
+    width: auto;
+    /* Width fits the text content */
+    max-width: 160px;
+    /* Cannot exceed fixed width of other pills */
+}
+
+.rank-pill i {
+    color: #f59e0b;
+    font-size: 16px;
+}
+
+.coin-pill:hover,
+.xp-pill:hover,
+.rank-pill:hover {
+    transform: scale(1.05) translateY(-2px);
+    box-shadow: 0 8px 25px rgba(31, 38, 135, 0.08) !important;
+}
+
+.icon-btn {
+    width: 48px;
+    height: 48px;
+    box-sizing: border-box;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #64748b;
+    font-size: 18px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.icon-btn:hover {
+    color: #4f46e5;
+    transform: scale(1.08) translateY(-2px);
+    background: rgba(255, 255, 255, 0.9);
+}
+
+.setting-btn:hover {
+    transform: scale(1.08) rotate(45deg);
+}
+
+/* --- MAIN CONTENT AREA --- */
+.main-dashboard-area {
+    display: flex;
+    gap: 24px;
+    flex: 1;
+    min-height: 0;
+}
+
+/* Avatar Display Section */
+.avatar-section {
+    flex: 1.2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    border-radius: 32px;
+    background: radial-gradient(circle at center, rgba(79, 70, 229, 0.05) 0%, transparent 70%);
+    min-height: 400px;
+}
+
+.avatar-glow {
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    background: radial-gradient(circle, rgba(79, 70, 229, 0.2) 0%, rgba(236, 72, 153, 0.05) 70%);
+    border-radius: 50%;
+    z-index: 1;
+    animation: pulse-glow 3s infinite;
+}
+
+.user-image {
+    position: relative;
+    z-index: 2;
+    max-width: 100%;
+    max-height: 480px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 25px 35px rgba(0, 0, 0, 0.2));
+    animation: float-avatar 6s ease-in-out infinite;
+}
+
+.avatar-placeholder {
+    position: relative;
+    z-index: 2;
+    width: 220px;
+    height: 380px;
+    border: 2px dashed #cbd5e1;
+    border-radius: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #94a3b8;
+    font-weight: 600;
+    text-align: center;
+    padding: 20px;
+    animation: float 6s ease-in-out infinite;
+}
+
+.avatar-placeholder .icon {
+    font-size: 50px;
+    margin-bottom: 12px;
+    color: #cbd5e1;
+}
+
+.stats-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.stat-card {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+}
+
+.icon-blue {
+    background: rgba(59, 130, 246, 0.1);
+    color: #3b82f6;
+}
+
+.icon-purple {
+    background: rgba(168, 85, 247, 0.1);
+    color: #a855f7;
+}
+
+.stat-info h4 {
+    margin: 0;
+    font-size: 13px;
+    color: #64748b;
+    font-weight: 600;
+}
+
+.stat-info p {
+    margin: 4px 0 0 0;
+    font-size: 22px;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+.recent-activity {
+    flex: 1;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.recent-activity h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+.activity-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.activity-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.5);
+    transition: background 0.2s, transform 0.2s;
+}
+
+.activity-item:hover {
+    background: rgba(255, 255, 255, 0.9);
+    transform: translateX(4px);
+}
+
+.activity-icon {
+    width: 40px;
+    height: 40px;
+    background: #ffffff;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.activity-text h5 {
+    margin: 0;
+    font-size: 14px;
+    color: #0f172a;
+    font-weight: 700;
+}
+
+.activity-text p {
+    margin: 2px 0 0 0;
+    font-size: 12px;
+    color: #64748b;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .main-dashboard-area {
+        flex-direction: column;
+    }
+
+    .stats-section {
+        width: 100%;
+    }
+
+    .avatar-section {
+        min-height: 300px;
+    }
+}
+
+@media (max-width: 768px) {
+    .top-hud {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .hud-left {
+        width: 60%;
+        max-width: 60%;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
+    }
+
+    .profile-pill {
+        width: 100%;
+        margin-left: 0;
+        padding: 8px 12px;
+        min-height: 64px;
+        gap: 12px;
+        border-radius: 20px;
+        min-width: unset;
+    }
+
+    .profile-pill .avatar-large {
+        width: 44px;
+        height: 44px;
+        font-size: 16px;
+        box-shadow: 0 0 8px rgba(236, 72, 153, 0.4);
+    }
+
+    .profile-info .profile-name {
+        font-size: 14px;
+    }
+
+    .profile-info .profile-level {
+        font-size: 11px;
+    }
+
+    .profile-rank-badge {
+        width: 32px !important;
+        height: 32px !important;
+        border-width: 1.5px !important;
+    }
+
+    .profile-rank-badge span {
+        font-size: 10px !important;
+    }
+
+    .hud-actions-vertical {
+        flex-direction: row;
+        /* Horizontal row on mobile under the profile pill to save height space */
+        gap: 8px;
+        padding-left: 4px;
+    }
+
+    .hud-right-vertical {
+        width: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 8px;
+    }
+
+    .rank-pill,
+    .xp-pill,
+    .coin-pill {
+        height: 36px;
+        font-size: 11px;
+        border-radius: 12px;
+        padding: 0 12px;
+    }
+
+    .coin-pill,
+    .xp-pill {
+        width: 120px !important;
+        /* Uniform fixed width on mobile view as well! */
+        background: var(--card-bg) !important;
+        border: 1px solid var(--card-border) !important;
+        box-shadow: var(--card-shadow) !important;
+    }
+
+    .rank-pill {
+        width: auto !important;
+        /* Dynamic fitting on mobile view */
+        max-width: 120px;
+    }
+
+    .rank-pill i,
+    .xp-pill i,
+    .coin-pill i {
+        font-size: 12px;
+    }
+
+    .icon-btn {
+        width: 36px;
+        height: 36px;
+        font-size: 15px;
+    }
+}

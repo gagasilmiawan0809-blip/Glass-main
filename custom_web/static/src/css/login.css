@@ -1,0 +1,440 @@
+/* ============================================================
+   LOGIN PAGE — Scroll Snap Reveal Layout (100% Robust)
+   ============================================================ */
+
+/* ---- RESET & BASE ---- */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    height: 100%;
+}
+
+body {
+    height: 100%;
+    background: #eef2fb;
+    font-family: 'Outfit', sans-serif;
+    overflow: hidden; /* Prevent double scrollbars */
+}
+
+/* ---- BACKGROUND BLOBS ---- */
+body::before,
+body::after {
+    content: '';
+    position: fixed;
+    border-radius: 50%;
+    z-index: 0;
+    filter: blur(90px);
+    opacity: 0.55;
+    pointer-events: none;
+}
+
+body::before {
+    width: 480px;
+    height: 480px;
+    background: #3b82f6;
+    top: -120px;
+    left: -120px;
+    animation: blobDrift1 8s ease-in-out infinite alternate;
+}
+
+body::after {
+    width: 360px;
+    height: 360px;
+    background: #8b5cf6;
+    bottom: -80px;
+    right: -80px;
+    animation: blobDrift2 10s ease-in-out infinite alternate;
+}
+
+@keyframes blobDrift1 {
+    from { transform: translate(0, 0) scale(1); }
+    to   { transform: translate(40px, 30px) scale(1.08); }
+}
+@keyframes blobDrift2 {
+    from { transform: translate(0, 0) scale(1); }
+    to   { transform: translate(-30px, -20px) scale(1.05); }
+}
+
+/* ---- SCROLL CONTAINER ---- */
+.scroll-container {
+    height: 100vh;
+    overflow-y: auto;
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+    position: relative;
+    z-index: 10;
+    /* Hide scrollbar for Chrome, Safari and Opera */
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none;  /* IE and Edge */
+}
+.scroll-container::-webkit-scrollbar {
+    display: none; /* Chrome/Safari */
+}
+
+.scroll-section {
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    position: relative;
+}
+
+/* ============================================================
+   SECTION 1: SPLASH SCREEN
+   ============================================================ */
+.splash-section {
+    z-index: 20;
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    padding-bottom: 120px; /* Offset the center to account for the scroll-hint at the bottom */
+}
+
+.splash-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+/* ---- LOGO ANIMATION & GLOW ---- */
+.logo-animation-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 180px;
+    height: 180px;
+    margin-bottom: 8px;
+    animation: logoEntrance 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.ambient-glow {
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.4) 0%, rgba(99, 102, 241, 0.2) 50%, rgba(59, 130, 246, 0) 70%);
+    border-radius: 50%;
+    z-index: 1;
+    filter: blur(12px);
+    pointer-events: none;
+    animation: glowBreathe 4s ease-in-out infinite alternate;
+}
+
+.splash-logo {
+    position: relative;
+    z-index: 2;
+    width: 140px;
+    height: 140px;
+    object-fit: contain;
+    filter: drop-shadow(0 16px 32px rgba(59, 130, 246, 0.35));
+    animation: logoFloat 4s ease-in-out infinite;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+}
+
+.splash-logo:hover {
+    transform: scale(1.08) translateY(-5px);
+    filter: drop-shadow(0 24px 40px rgba(59, 130, 246, 0.5));
+}
+
+@keyframes logoEntrance {
+    0% {
+        opacity: 0;
+        transform: scale(0.4) translateY(30px) rotate(-10deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0) rotate(0deg);
+    }
+}
+
+@keyframes logoFloat {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-8px); }
+}
+
+@keyframes glowBreathe {
+    0% {
+        transform: scale(0.9);
+        opacity: 0.55;
+    }
+    100% {
+        transform: scale(1.12);
+        opacity: 0.95;
+    }
+}
+
+.splash-title {
+    font-size: 44px;
+    font-weight: 800;
+    letter-spacing: 6px;
+    background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-top: 8px;
+    line-height: 1.1;
+}
+
+.splash-subtitle {
+    font-size: 11px;
+    font-weight: 700;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 6px;
+}
+
+/* ---- SCROLL HINT ---- */
+.scroll-hint {
+    position: absolute;
+    bottom: 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.scroll-hint-text {
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748b;
+    letter-spacing: 0.5px;
+}
+
+.scroll-hint-arrow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.scroll-hint-arrow span {
+    display: block;
+    width: 12px;
+    height: 12px;
+    border-right: 2.5px solid #94a3b8;
+    border-bottom: 2.5px solid #94a3b8;
+    transform: rotate(45deg);
+    border-radius: 1px;
+    animation: arrowBounce 1.4s ease-in-out infinite;
+}
+
+.scroll-hint-arrow span:nth-child(2) { animation-delay: 0.15s; opacity: 0.65; }
+.scroll-hint-arrow span:nth-child(3) { animation-delay: 0.30s; opacity: 0.35; }
+
+@keyframes arrowBounce {
+    0%, 100% { transform: rotate(45deg) translateY(0);   opacity: 1; }
+    50%       { transform: rotate(45deg) translateY(4px); opacity: 0.5; }
+}
+
+/* ============================================================
+   SECTION 2: LOGIN CARD
+   ============================================================ */
+.login-section {
+    z-index: 30;
+    padding: 0 16px;
+}
+
+.login-card {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 28px;
+    padding: 40px 32px 32px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow:
+        0 32px 64px -16px rgba(0, 0, 0, 0.14),
+        0 0 0 1px rgba(255, 255, 255, 0.3) inset;
+    position: relative;
+    transform: translateY(20px);
+    opacity: 0;
+    transition: transform 0.8s cubic-bezier(0.34, 1.35, 0.64, 1), opacity 0.6s ease;
+}
+
+/* State when login section is active/scrolled into */
+.scroll-section.active-login .login-card {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.login-card::before {
+    content: '';
+    display: block;
+    width: 44px;
+    height: 5px;
+    background: #cbd5e1;
+    border-radius: 99px;
+    margin: 0 auto 24px;
+}
+
+.login-card h2 {
+    text-align: center;
+    color: #0f172a;
+    margin-bottom: 6px;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.login-card p.subtitle {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 28px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* ---- FORM ---- */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #334155;
+    font-weight: 700;
+    font-size: 13px;
+    padding-left: 4px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 14px 18px;
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 14px;
+    font-size: 15px;
+    color: #0f172a;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 500;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.form-group input::placeholder {
+    color: #94a3b8;
+    font-weight: 400;
+}
+
+.form-group input:focus {
+    background: #ffffff;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+}
+
+/* ---- ROLE SELECTOR ---- */
+.role-selector {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+    background: #f1f5f9;
+    padding: 5px;
+    border-radius: 14px;
+}
+
+.role-btn {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: #64748b;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.role-btn.active {
+    background: #ffffff;
+    color: #3b82f6;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+}
+
+/* ---- BTN LOGIN ---- */
+.btn-login {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 16px;
+    font-size: 17px;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+    box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.4);
+}
+
+.btn-login:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 30px -5px rgba(59, 130, 246, 0.5);
+}
+
+.btn-login:active {
+    transform: translateY(1px);
+}
+
+/* ---- ERROR MSG ---- */
+.error-msg {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #ef4444;
+    padding: 13px 16px;
+    border-radius: 13px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    text-align: center;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+/* ---- LUPA PASSWORD ---- */
+.forgot-password-wrapper {
+    text-align: center;
+    margin-top: 16px;
+}
+
+.forgot-password-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 500;
+    font-family: 'Outfit', sans-serif;
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    transition: all 0.25s ease;
+}
+
+.forgot-password-link:hover {
+    color: #3b82f6;
+    background: rgba(59, 130, 246, 0.08);
+    text-decoration: underline;
+}
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 480px) {
+    .splash-title { font-size: 34px; letter-spacing: 4px; }
+    .login-card { padding: 32px 22px 24px; }
+}
